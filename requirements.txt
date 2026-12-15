@@ -1,0 +1,5 @@
+# Direct runtime dependencies verified on PyPI for Python 3.12, 2026-11-30.
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+python-dotenv==1.2.4

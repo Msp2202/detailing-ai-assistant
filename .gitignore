@@ -1,0 +1,25 @@
+# Environment files with real local values
+.env
+.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node dependencies and build output
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Vercel local configuration
+.vercel/

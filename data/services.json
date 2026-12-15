@@ -1,0 +1,142 @@
+{
+  "categories": [
+    {
+      "id": "car_wash",
+      "name": "Автомойка"
+    },
+    {
+      "id": "dry_cleaning",
+      "name": "Химчистка"
+    },
+    {
+      "id": "polishing",
+      "name": "Полировка"
+    },
+    {
+      "id": "detailing",
+      "name": "Детейлинг"
+    }
+  ],
+  "services": [
+    {
+      "id": "W01",
+      "category_id": "car_wash",
+      "name": "Комплексная мойка кузова",
+      "description": "Очистка кузова, колёсных дисков, стёкол и наружных элементов.",
+      "price_rub": 1500,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "W02",
+      "category_id": "car_wash",
+      "name": "Комплексная мойка с уборкой салона",
+      "description": "Мойка кузова, уборка салона пылесосом, очистка стёкол и панелей.",
+      "price_rub": 2500,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "W03",
+      "category_id": "car_wash",
+      "name": "Премиум-мойка",
+      "description": "Деликатная мойка, тщательная очистка дисков, обработка внешних пластиковых элементов.",
+      "price_rub": 3500,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "C01",
+      "category_id": "dry_cleaning",
+      "name": "Химчистка одного элемента",
+      "description": "Глубокая очистка отдельного элемента обивки салона.",
+      "price_rub": 1500,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "C02",
+      "category_id": "dry_cleaning",
+      "name": "Химчистка комплекта сидений",
+      "description": "Очистка обивки сидений от загрязнений и пятен.",
+      "price_rub": 5000,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "C03",
+      "category_id": "dry_cleaning",
+      "name": "Комплексная химчистка салона",
+      "description": "Глубокая очистка сидений, ковров, обивки дверей и других элементов интерьера.",
+      "price_rub": 12000,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "P01",
+      "category_id": "polishing",
+      "name": "Локальная полировка элемента",
+      "description": "Уменьшение выраженности мелких дефектов лакокрасочного покрытия на отдельном элементе.",
+      "price_rub": 3000,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "P02",
+      "category_id": "polishing",
+      "name": "Одноэтапная полировка кузова",
+      "description": "Восстановление блеска и уменьшение выраженности мелких царапин.",
+      "price_rub": 15000,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "P03",
+      "category_id": "polishing",
+      "name": "Многоэтапная полировка кузова",
+      "description": "Более глубокая коррекция лакокрасочного покрытия с несколькими этапами обработки.",
+      "price_rub": 25000,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "D01",
+      "category_id": "detailing",
+      "name": "Детейлинг-уход за кожаным салоном",
+      "description": "Очистка кожаных поверхностей и нанесение защитного кондиционера.",
+      "price_rub": 4500,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "D02",
+      "category_id": "detailing",
+      "name": "Детейлинг подкапотного пространства",
+      "description": "Деликатная очистка и обработка доступных элементов моторного отсека.",
+      "price_rub": 3500,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    },
+    {
+      "id": "D03",
+      "category_id": "detailing",
+      "name": "Керамическая защита кузова",
+      "description": "Подготовка лакокрасочного покрытия и нанесение защитного керамического состава.",
+      "price_rub": 30000,
+      "currency": "RUB",
+      "price_type": "from",
+      "is_demo": true
+    }
+  ]
+}

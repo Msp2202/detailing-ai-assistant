@@ -1,0 +1,111 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #f6f5f3;
+  background: #0d1014;
+  --gold: #efbe7a;
+  --muted: #b8bdc5;
+  --line: #414951;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: radial-gradient(ellipse at 40% 45%, #1c2229, #0d1014 72%); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+h1, h2, p { margin: 0; }
+
+.studio { max-width: 1440px; margin: auto; padding: 0 clamp(12px, 2.4vw, 32px); }
+.hero { position: relative; isolation: isolate; padding: clamp(20px, 3.8vw, 52px) clamp(4px, 1.8vw, 28px) 28px; }
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -2.4vw;
+  content: "";
+  background:
+    linear-gradient(0deg, #0d1014 0%, transparent 26%),
+    linear-gradient(90deg, #0d1014 12%, #0d1014 34%, transparent 68%),
+    url("/assets/hero-car.webp") right center / auto 92% no-repeat;
+  pointer-events: none;
+}
+.brand-bar, .brand { display: flex; align-items: center; gap: 24px; }
+.brand-bar { justify-content: space-between; flex-wrap: wrap; }
+.wordmark { font-size: clamp(2.5rem, 5.8vw, 5rem); line-height: .92; letter-spacing: -.07em; }
+.wordmark span, .hero h1 em, .hours span { color: var(--gold); }
+.brand-name { border-left: 1px solid var(--gold); padding-left: 24px; display: grid; gap: 4px; }
+.brand-name strong { font-size: clamp(.75rem, 1.8vw, 1.5rem); letter-spacing: .23em; }
+.brand-name span { color: var(--muted); }
+.hours { display: flex; gap: 8px; align-items: center; padding: 8px 15px; border: 1px solid #93754f; border-radius: 32px; background: #17181bd9; white-space: nowrap; }
+.hours span { font-size: 1.3em; }
+.hero-copy { padding: clamp(36px, 5vw, 70px) 0 clamp(34px, 5vw, 65px); }
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4.45rem); line-height: .99; letter-spacing: -.055em; }
+.hero h1 em { font-style: normal; }
+.hero-copy p { color: #d0d0d2; font-size: clamp(1rem, 2.15vw, 1.65rem); line-height: 1.2; }
+.hero-copy p::before { content: ""; display: block; width: 64px; height: 3px; background: var(--gold); margin: 22px 0 16px; border-radius: 3px; }
+.directions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); }
+.directions button {
+  display: flex; align-items: center; justify-content: flex-start; gap: clamp(8px, 1.3vw, 18px);
+  min-width: 0; min-height: 64px; padding: 10px clamp(8px, 1.6vw, 20px);
+  border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(135deg, #24262be8, #11141aef); color: inherit;
+  font-size: clamp(.9rem, 1.8vw, 1.25rem); font-weight: 600;
+}
+.directions button:hover:not(:disabled) { border-color: var(--gold); }
+.service-icon { position: relative; flex: 0 0 23px; width: 23px; height: 24px; color: var(--gold); font-size: 1.6rem; line-height: 24px; }
+[data-direction="Автомойка"] .service-icon { font-size: 0; }
+[data-direction="Автомойка"] .service-icon::before { content: ""; position: absolute; width: 14px; height: 14px; inset: 5px 3px; border: 2px solid currentColor; border-radius: 0 55% 55%; transform: rotate(45deg); }
+[data-direction="Химчистка"] .service-icon { font-size: 0; }
+[data-direction="Химчистка"] .service-icon::before { content: ""; position: absolute; border: 2px solid currentColor; border-radius: 7px 7px 4px 4px; width: 14px; height: 15px; inset: 1px 3px; }
+[data-direction="Химчистка"] .service-icon::after { content: ""; position: absolute; inset: 12px 0 2px; border: 2px solid currentColor; border-radius: 4px; background: #22252a; }
+.arrow { margin-left: auto; color: #c9cbd0; font-size: 1.4em; font-weight: 400; }
+
+.chat { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: linear-gradient(145deg, #1d2229, #12151a 65%); }
+.chat-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(10px, 2vw, 24px); align-items: center; padding: clamp(14px, 2.1vw, 28px); border-bottom: 1px solid #343b44; }
+.chat-header h2 { font-size: clamp(1rem, 2.4vw, 1.85rem); margin-bottom: 6px; }
+.avatar { display: grid; place-items: center; width: 58px; aspect-ratio: 1; border-radius: 50%; border: 1px solid #97764e; background: radial-gradient(circle at 28% 18%, #6f5536, #1a1a1c 70%); color: #ffe1ac; }
+.robot { width: 25px; height: 18px; border: 2px solid; border-radius: 6px; position: relative; background: radial-gradient(circle at 30% 50%, currentColor 1.5px, transparent 2px), radial-gradient(circle at 70% 50%, currentColor 1.5px, transparent 2px); }
+.robot::before { content: ""; position: absolute; width: 2px; height: 6px; background: currentColor; left: calc(50% - 1px); top: -8px; }
+.availability { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+.status-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: #929aa6; }
+.availability[data-online="true"] .status-dot { background: #6bdd67; }
+.info-button { background: transparent; color: inherit; width: 36px; height: 36px; border: 1px solid #cfd4db; border-radius: 50%; font-family: Georgia, serif; font-size: 1.15rem; }
+.conversation { min-height: 265px; max-height: 420px; overflow-y: auto; padding: clamp(14px, 2.8vw, 36px); }
+#messages { display: grid; gap: 14px; }
+.message { display: grid; justify-self: start; gap: 5px; max-width: 85%; min-width: 0; }
+.message.user { justify-self: end; }
+.bubble { padding: 12px 16px; border: 1px solid #515964; border-radius: 16px 16px 16px 4px; background: linear-gradient(125deg, #343a44, #272b34); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.user .bubble { background: linear-gradient(130deg, #efc891, #bc935d); border-color: #e3b777; color: #17140f; border-radius: 16px 16px 4px 16px; }
+.message time { color: var(--muted); font-size: .78rem; padding-inline: 5px; }
+.user time { text-align: right; }
+.typing { margin-top: 16px; color: var(--gold); animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .typing { animation: none; } }
+.feedback { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 clamp(14px, 2.8vw, 36px); color: #ffd9ba; }
+.feedback button, dialog button { padding: 8px 12px; color: #19140e; background: #efc891; border: 0; border-radius: 8px; }
+.composer { margin: clamp(12px, 2.1vw, 28px); padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; border: 1px solid var(--line); border-radius: 18px; }
+.composer input { min-width: 0; padding: 10px 12px; color: inherit; background: #222830; border: 1px solid #68717c; border-radius: 10px; }
+.composer input::placeholder { color: #bec4cc; }
+.composer button { display: grid; place-items: center; width: 52px; min-height: 44px; color: #151210; background: linear-gradient(135deg, #fbdaab, #c4965f); border: 1px solid #f4cf94; border-radius: 10px; }
+.send-icon { width: 24px; height: 24px; background: currentColor; clip-path: polygon(4% 41%, 96% 4%, 77% 95%, 52% 69%, 37% 84%, 38% 61%, 76% 29%, 29% 53%); }
+.studio-footer { padding: 22px 0 26px; text-align: center; font-size: .75rem; letter-spacing: .18em; }
+dialog { width: min(420px, calc(100% - 32px)); padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #20252c; color: inherit; }
+dialog::backdrop { background: #090b10bd; }
+dialog p { margin: 12px 0 18px; color: var(--muted); line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 720px) {
+  .directions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero::before { inset: 0 -12px; background-size: auto, auto, auto 74%; background-position: center, center, right 58%; }
+  .avatar { width: 44px; }
+}
+@media (max-width: 420px) {
+  .brand, .brand-bar { gap: 12px; }
+  .brand-name { padding-left: 12px; }
+  .brand-name span, .hours { font-size: .78rem; }
+  .directions button { min-height: 54px; }
+  .hero::before { background-image: linear-gradient(0deg, #0d1014 12%, transparent 65%), linear-gradient(90deg, #0d1014 4%, #0d1014a6 55%, #0d101430), url("/assets/hero-car.webp"); }
+  .message { max-width: 94%; }
+  .studio-footer { letter-spacing: .09em; }
+}

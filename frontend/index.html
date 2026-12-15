@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1014">
+  <title>MSP Detailing Studio — AI-администратор</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="studio">
+    <section class="hero" aria-labelledby="hero-title">
+      <header class="brand-bar">
+        <div class="brand">
+          <strong class="wordmark">MSP<span>.</span></strong>
+          <div class="brand-name">
+            <strong>DETAILING STUDIO</strong>
+            <span>Персональный AI-администратор</span>
+          </div>
+        </div>
+        <p class="hours"><span aria-hidden="true">◷</span> Ежедневно 09:00–20:00</p>
+      </header>
+      <div class="hero-copy">
+        <h1 id="hero-title">Совершенство<br>в <em>деталях.</em></h1>
+        <p>Профессиональный уход<br>за вашим автомобилем</p>
+      </div>
+      <div class="directions" aria-label="Направления услуг">
+        <button type="button" data-direction="Автомойка"><span class="service-icon" aria-hidden="true">♧</span>Автомойка<span class="arrow" aria-hidden="true">›</span></button>
+        <button type="button" data-direction="Химчистка"><span class="service-icon" aria-hidden="true">♧</span>Химчистка<span class="arrow" aria-hidden="true">›</span></button>
+        <button type="button" data-direction="Полировка"><span class="service-icon" aria-hidden="true">✧</span>Полировка<span class="arrow" aria-hidden="true">›</span></button>
+        <button type="button" data-direction="Детейлинг"><span class="service-icon" aria-hidden="true">◇</span>Детейлинг<span class="arrow" aria-hidden="true">›</span></button>
+      </div>
+    </section>
+
+    <section class="chat" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <span class="avatar" aria-hidden="true"><span class="robot"></span></span>
+        <div>
+          <h2 id="chat-title">AI-администратор MSP</h2>
+          <p class="availability" id="availability" role="status"><span class="status-dot"></span><span id="status-text">Проверяем доступность…</span></p>
+        </div>
+        <button class="info-button" id="info-button" type="button" aria-label="О проекте">i</button>
+      </header>
+      <div class="conversation" id="conversation">
+        <div id="messages" role="log" aria-label="Переписка"></div>
+        <p class="typing" id="typing" role="status" hidden>MSP печатает…</p>
+      </div>
+      <div class="feedback" id="feedback" hidden>
+        <p id="error-text" role="status"></p>
+        <button id="retry" type="button">Повторить</button>
+      </div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message">Ваш вопрос</label>
+        <input id="message" name="message" maxlength="1000" placeholder="Напишите ваш вопрос…" autocomplete="off" required>
+        <button type="submit" aria-label="Отправить сообщение"><span class="send-icon" aria-hidden="true"></span></button>
+      </form>
+    </section>
+    <footer class="studio-footer">MSP DETAILING STUDIO · AI ASSISTANT</footer>
+  </main>
+
+  <dialog id="project-info" aria-labelledby="info-title">
+    <h2 id="info-title">О проекте</h2>
+    <p>MSP Detailing Studio — учебный веб-чат. Ассистент знакомит с демонстрационным каталогом детейлинг-услуг и помогает выбрать подходящий уход за автомобилем.</p>
+    <form method="dialog"><button autofocus>Закрыть</button></form>
+  </dialog>
+</body>
+</html>

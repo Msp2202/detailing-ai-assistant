@@ -1,0 +1,29 @@
+{
+  "name": "MSP Detailing Studio",
+  "purpose": "Учебный AI-администратор детейлинг-центра",
+  "is_demo": true,
+  "schedule": {
+    "every_day": true,
+    "opens_at": "09:00",
+    "closes_at": "20:00"
+  },
+  "contacts": {
+    "has_active_channels": false,
+    "address": {
+      "value": "г. Москва, ул. Демонстрационная, д. 1",
+      "is_demo": true,
+      "label": "DEMO"
+    },
+    "email": {
+      "value": "msp-demo@example.invalid",
+      "is_demo": true,
+      "label": "DEMO"
+    },
+    "phone": {
+      "value": "+7 (000) 000-00-00",
+      "is_demo": true,
+      "display_only": true,
+      "expose_to_assistant": false
+    }
+  }
+}
