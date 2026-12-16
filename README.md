@@ -88,13 +88,57 @@ API-контракт и правила сессий реализованы по 
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-На этапе 3 выполнено 9 автоматических тестов. Этап 4 принят после 17 автоматических тестов с имитацией HTTP-ответов. На этапе 5 добавлены две проверки системной инструкции и её передачи вместе с контекстом сессии. Текущий общий набор из 19 тестов проходит. Эти автоматические тесты использовали только локальные имитации, без реальных запросов к LLM API.
+На этапе 3 выполнено 9 автоматических тестов. Этап 4 принят после 17 автоматических тестов с имитацией HTTP-ответов. На этапе 5 добавлены две проверки системной инструкции и её передачи вместе с контекстом сессии. Для адаптации Vercel Lite выполнено 21 автоматический тест. Проверки использовали локальные имитации, без реальных запросов к LLM API.
 
-## Project Structure
+## Vercel Lite
+
+Адаптация Lesson 06 для Vercel Lite подготовлена и ожидает Deploy и приёмку владельцем. `api/index.py` экспортирует FastAPI application. `vercel.json` направляет `/api/*` в Python Function, а остальные запросы — в статический каталог `frontend/`. Каталог `data/` включён в проект и читается приложением по пути проекта. Приложение не записывает данные в файловую систему. Используется Python 3.12, поддерживаемый Vercel.
+
+### Публикация
+
+1. Импортировать private GitHub repository `Msp2202/detailing-ai-assistant` в Vercel.
+2. Выбрать Framework Preset `Other`, Root Directory оставить корнем репозитория. Отдельную команду сборки не задавать.
+3. До первого Deploy добавить переменные окружения из таблицы ниже и явно задать `LLM_ENABLED=false` для всех нужных окружений. Первый Deploy из `main` может стать Production Deployment, поэтому безопасное значение должно быть установлено заранее независимо от типа Deployment.
+4. Выполнить Deploy и проверить главную страницу, `/styles.css`, `/app.js`, `/assets/hero-car.webp` и `/api/status`. Если создан Preview Deployment, проверить и его.
+5. Включать LLM только после отдельного подтверждения ключа, модели и бюджета, затем установить `LLM_ENABLED=true` в целевом окружении и выполнить новый Deploy.
+
+С включённым Fluid Compute Vercel Hobby поддерживает максимальную длительность Function до 300 секунд. Текущий timeout провайдера приложения равен 60 секундам (`LLM_TIMEOUT_SECONDS`), поэтому укладывается в этот предел с запасом на обработку. Проверить, что Fluid Compute включён для проекта.
+
+Документация Vercel: [FastAPI](https://vercel.com/docs/frameworks/backend/fastapi), [Python runtime](https://vercel.com/docs/functions/runtimes/python), [Function duration](https://vercel.com/docs/functions/configuring-functions/duration), [Environment Variables](https://vercel.com/docs/projects/environment-variables).
+
+### Environment Variables
+
+Добавлять в Vercel Project Settings → Environment Variables. Секреты хранить только в защищённых переменных Vercel для нужной среды, не помещать их в `vercel.json`, GitHub или frontend.
+
+| Имя | Назначение |
+|---|---|
+| `APP_NAME` | Необязательное название приложения |
+| `APP_ENV` | `production` для Production |
+| `LLM_ENABLED` | `false` до отдельного согласования API-вызовов, затем `true` |
+| `LLM_PROVIDER` | `1app` |
+| `LLM_BASE_URL` | HTTPS base URL провайдера 1APP |
+| `LLM_API_KEY` | Секретный ключ 1APP, вводит владелец |
+| `LLM_MODEL` | `gpt-6-sol` |
+| `LLM_TIMEOUT_SECONDS` | Текущий default 60, сверить с лимитом функции |
+| `LLM_MAX_OUTPUT_TOKENS` | Default 500 |
+| `CHAT_MAX_INPUT_CHARS` | Default 1000 |
+| `CHAT_HISTORY_MESSAGES` | Default 8 |
+| `CHAT_SESSION_TTL_MINUTES` | Default 60 |
+| `CHAT_MAX_SESSIONS` | Default 20 |
+
+При выключенном LLM `/api/status` вернёт `available: false`, а `/api/chat` — `503`. Status проверяет конфигурацию provider, но не делает запрос к модели. Vercel может обслуживать вызовы разными экземплярами Function. Текущие сессии находятся в памяти процесса, поэтому сохранение контекста после Deploy требуется проверить при пользовательской приёмке. Перезапуск экземпляра очищает историю.
+
+### Защита публичного API и контроль расходов
+
+Ключ провайдера должен быть задан только для backend Function. Для закрытой приёмки используйте Vercel Deployment Protection. Проверяйте доступные на Hobby функции ограничения и мониторинга usage в Vercel, а также лимиты расходов и запросов у 1APP. Код ограничивает сообщение 1000 символами и выполняет один вызов модели на валидную отправку, но не ограничивает частоту запросов на IP или пользователя. Это не гарантирует защиту от автоматизированного трафика и перерасхода. Если имеющихся платформенных и провайдерских лимитов недостаточно, публичное включение LLM требует отдельного решения.
+
+Структура репозитория:
 
 ```text
 detailing_ai_assistant/
   frontend/
+  api/
+    index.py
   backend/
     __init__.py
     config.py
@@ -118,6 +162,7 @@ detailing_ai_assistant/
   DESIGN_REFERENCE.png
   .env.example
   .gitignore
+  vercel.json
   requirements.txt
 ```
 
