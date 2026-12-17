@@ -39,6 +39,10 @@ class SystemPromptTests(unittest.TestCase):
         self.assertIn("не выдумывай", prompt.lower())
         self.assertIn("не предусмотрена", prompt)
         self.assertIn("действующих каналов связи нет", prompt)
+        self.assertIn('кнопке «Записаться на услугу»', prompt)
+        self.assertIn("не создаёшь записи", prompt)
+        self.assertIn("не подтверждаешь бронирование", prompt)
+        self.assertIn("не сообщай о доступности конкретного времени", prompt.lower())
         self.assertNotIn("+7 (000) 000-00-00", system_message["content"])
 
         serialized_context = system_message["content"].split(CONTEXT_MARKER, 1)[1]
