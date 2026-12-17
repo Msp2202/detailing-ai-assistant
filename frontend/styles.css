@@ -53,11 +53,30 @@ h1, h2, p { margin: 0; }
   font-size: clamp(.9rem, 1.8vw, 1.25rem); font-weight: 600;
 }
 .directions button:hover:not(:disabled) { border-color: var(--gold); }
-#open-booking { margin-top: 12px; }
+#open-booking { margin-top: 12px; padding: 10px 18px; border: 1px solid var(--gold); border-radius: 8px; background: #efc891; color: #19140e; font-weight: 700; }
+#open-booking:hover { background: var(--gold); }
 #booking-form { display: grid; gap: 10px; }
 #booking-form label { display: grid; gap: 4px; }
 #booking-form select { width: 100%; padding: 8px; color-scheme: dark; }
-#booking { max-height: 90vh; overflow: auto; }
+#booking { width: min(760px, calc(100% - 24px)); max-height: 90dvh; padding: clamp(12px, 4vw, 24px); overflow: auto; }
+#booking fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#booking-fields { display: grid; gap: 14px; }
+#booking legend { margin-bottom: 6px; padding: 0; }
+.booking-details, .booking-posts, .booking-slots { display: grid; gap: 8px; }
+.booking-details { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.booking-posts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(3px, 1vw, 8px); }
+.booking-slots { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.booking-choice { position: relative; }
+.booking-choice > span { display: grid; gap: 4px; align-content: center; min-height: 44px; padding: 6px 3px; border: 1px solid var(--line); border-radius: 8px; background: #292e37; text-align: center; cursor: pointer; }
+.booking-posts .booking-choice > span { font-size: clamp(.68rem, 2.6vw, 1rem); overflow-wrap: anywhere; }
+.booking-choice input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.booking-choice input:checked + span { border-color: var(--gold); background: #493b2c; }
+.booking-slot-selected, .booking-choice input:checked + span .booking-slot-status { display: none; }
+.booking-choice input:checked + span .booking-slot-selected { display: inline; color: var(--gold); }
+.booking-choice input:disabled + span { color: var(--muted); cursor: default; }
+.booking-choice [data-state="busy"] { background: #392d30; }
+.booking-choice [data-state="past"] { background: #20252c; }
+#booking-submit:disabled { opacity: .55; cursor: default; }
 .service-icon { position: relative; flex: 0 0 23px; width: 23px; height: 24px; color: var(--gold); font-size: 1.6rem; line-height: 24px; }
 [data-direction="Автомойка"] .service-icon { font-size: 0; }
 [data-direction="Автомойка"] .service-icon::before { content: ""; position: absolute; width: 14px; height: 14px; inset: 5px 3px; border: 2px solid currentColor; border-radius: 0 55% 55%; transform: rotate(45deg); }

@@ -32,7 +32,7 @@
         <button type="button" data-direction="Полировка"><span class="service-icon" aria-hidden="true">✧</span>Полировка<span class="arrow" aria-hidden="true">›</span></button>
         <button type="button" data-direction="Детейлинг"><span class="service-icon" aria-hidden="true">◇</span>Детейлинг<span class="arrow" aria-hidden="true">›</span></button>
       </div>
-      <button id="open-booking" type="button">Демонстрационная запись</button>
+      <button id="open-booking" type="button">Записаться на услугу</button>
     </section>
 
     <section class="chat" aria-labelledby="chat-title">
@@ -65,10 +65,20 @@
     <h2 id="booking-title">Демонстрационная запись</h2>
     <p>Время московское. Запись учебная и хранится только в памяти одного экземпляра приложения. При перезапуске или смене экземпляра Vercel данные могут исчезнуть.</p>
     <form id="booking-form">
-      <label>Пост <select id="booking-post" required></select></label>
-      <label>Услуга <select id="booking-service" required></select></label>
-      <label>Дата <select id="booking-day" required></select></label>
-      <label>Время и загрузка поста <select id="booking-slot" required></select></label>
+      <fieldset id="booking-fields" disabled>
+        <fieldset>
+          <legend>Направление</legend>
+          <div id="booking-post" class="booking-posts"></div>
+        </fieldset>
+        <div class="booking-details">
+          <label>Услуга <select id="booking-service" required></select></label>
+          <label>Дата <select id="booking-day" required></select></label>
+        </div>
+        <fieldset>
+          <legend>Время и загрузка поста</legend>
+          <div id="booking-slot" class="booking-slots" aria-live="polite"></div>
+        </fieldset>
+      </fieldset>
       <button id="booking-submit" disabled>Записаться</button>
     </form>
     <p id="booking-status" role="status"></p>
