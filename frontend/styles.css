@@ -53,6 +53,11 @@ h1, h2, p { margin: 0; }
   font-size: clamp(.9rem, 1.8vw, 1.25rem); font-weight: 600;
 }
 .directions button:hover:not(:disabled) { border-color: var(--gold); }
+#open-booking { margin-top: 12px; }
+#booking-form { display: grid; gap: 10px; }
+#booking-form label { display: grid; gap: 4px; }
+#booking-form select { width: 100%; padding: 8px; color-scheme: dark; }
+#booking { max-height: 90vh; overflow: auto; }
 .service-icon { position: relative; flex: 0 0 23px; width: 23px; height: 24px; color: var(--gold); font-size: 1.6rem; line-height: 24px; }
 [data-direction="Автомойка"] .service-icon { font-size: 0; }
 [data-direction="Автомойка"] .service-icon::before { content: ""; position: absolute; width: 14px; height: 14px; inset: 5px 3px; border: 2px solid currentColor; border-radius: 0 55% 55%; transform: rotate(45deg); }
