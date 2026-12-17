@@ -6,7 +6,6 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager
 from typing import Any
 
-from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -28,8 +27,6 @@ from backend.llm import (
 )
 from backend.sessions import SessionError, SessionStore
 
-
-load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 ChatProvider = Callable[[list[dict[str, str]]], str]
 

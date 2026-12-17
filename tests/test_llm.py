@@ -158,7 +158,7 @@ class OpenAICompatibleProviderTests(unittest.TestCase):
         self.assertFalse(settings.llm_enabled)
         self.assertEqual(settings.llm_provider, "1app")
         self.assertEqual(settings.llm_base_url, "https://1app.ru/v1")
-        self.assertEqual(settings.llm_model, "gpt-6.2-sol")
+        self.assertEqual(settings.llm_model, "gpt-6-sol")
         self.assertEqual(settings.llm_timeout_seconds, 60)
         self.assertEqual(settings.llm_max_output_tokens, 500)
         self.assertEqual(settings.llm_api_key, "")
