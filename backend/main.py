@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from contextlib import asynccontextmanager
+from datetime import date
 from typing import Any
+from uuid import UUID
 
-from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -14,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from backend.config import PROJECT_ROOT, Settings, load_settings
+from backend.booking import BookingError, BookingStore
 from backend.knowledge import (
     build_system_message,
     load_business_data,
@@ -29,9 +31,16 @@ from backend.llm import (
 from backend.sessions import SessionError, SessionStore
 
 
-load_dotenv(PROJECT_ROOT / ".env", override=False)
-
 ChatProvider = Callable[[list[dict[str, str]]], str]
+
+
+class BookingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    post: str = Field(max_length=32)
+    service: str = Field(max_length=32)
+    day: date
+    slot: str = Field(pattern=r"^\d{2}:\d{2}$")
+    client: UUID
 
 
 class ChatRequest(BaseModel):
@@ -76,6 +85,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         services, business = load_business_data()
+        app.state.booking = BookingStore(services, business)
         app.state.system_message = build_system_message(
             load_system_prompt(),
             services,
@@ -99,8 +109,26 @@ def create_app(
         return _error_response(
             422,
             "INVALID_REQUEST",
-            "Проверьте формат сообщения и идентификатора сессии.",
+            "Проверьте формат запроса.",
         )
+
+    @app.exception_handler(BookingError)
+    async def booking_error_handler(_: Request, exc: BookingError) -> JSONResponse:
+        return _error_response(exc.status, "BOOKING_ERROR", str(exc))
+
+    @app.get("/api/booking/catalog")
+    def booking_catalog() -> dict:
+        booking = app.state.booking
+        return {"catalog": booking.catalog, "days": booking.dates(booking.clock(booking.zone))}
+
+    @app.get("/api/booking/availability")
+    def booking_availability(post: str, day: date) -> dict:
+        return {"slots": app.state.booking.availability(post, day)}
+
+    @app.post("/api/booking", status_code=201)
+    def create_booking(payload: BookingRequest) -> dict:
+        app.state.booking.book(payload.post, payload.service, payload.day, payload.slot, payload.client)
+        return {"created": True}
 
     @app.get("/api/status")
     async def status() -> dict[str, bool]:

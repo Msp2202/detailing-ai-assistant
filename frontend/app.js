@@ -17,12 +17,50 @@ let sessionId;
 let pending = false;
 let failedMessage;
 
+function appendBoldText(element, text) {
+  let offset = 0;
+  for (const match of text.matchAll(/\*\*([^*\n]+)\*\*|__([^_\n]+)__/g)) {
+    element.append(text.slice(offset, match.index));
+    const strong = document.createElement("strong");
+    strong.textContent = match[1] ?? match[2];
+    element.append(strong);
+    offset = match.index + match[0].length;
+  }
+  element.append(text.slice(offset));
+}
+
+function renderAssistantMessage(bubble, text) {
+  let block;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) {
+      block = undefined;
+      continue;
+    }
+    const item = /^\s*(?:([-+*])|(\d{1,9})[.)])\s+(.+)$/.exec(line);
+    const tag = item ? (item[2] ? "OL" : "UL") : "P";
+    if (block?.tagName !== tag) {
+      block = document.createElement(tag);
+      if (tag === "OL") block.start = Number(item[2]);
+      bubble.append(block);
+    }
+    if (item) {
+      const entry = document.createElement("li");
+      appendBoldText(entry, item[3]);
+      block.append(entry);
+    } else {
+      if (block.hasChildNodes()) block.append("\n");
+      appendBoldText(block, line);
+    }
+  }
+}
+
 function addMessage(role, text) {
   const entry = document.createElement("div");
   entry.className = `message ${role}`;
-  const bubble = document.createElement("p");
+  const bubble = document.createElement("div");
   bubble.className = "bubble";
-  bubble.textContent = text;
+  if (role === "assistant") renderAssistantMessage(bubble, text);
+  else bubble.textContent = text;
   const time = document.createElement("time");
   const now = new Date();
   time.dateTime = now.toISOString();

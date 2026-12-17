@@ -1,6 +1,7 @@
-# Environment files with real local values
+# Local configuration and legacy secret files
 .env
 .env.local
+.env.*.local
 
 # Python cache
 __pycache__/
