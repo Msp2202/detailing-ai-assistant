@@ -60,7 +60,7 @@ class BookingTests(unittest.TestCase):
         with TestClient(app) as http:
             app.state.booking = self.store
             result = http.get('/api/booking/catalog').json()
-            self.assertEqual(len(result['days']), 7)
+            self.assertEqual(len(result['days']), 8)
             self.assertEqual(len(result['catalog']['services']), 12)
             payload = dict(post='car_wash', service='W01', day=self.day.isoformat(),
                            slot='11:00', client=str(self.client))
